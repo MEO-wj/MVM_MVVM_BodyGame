@@ -1,26 +1,47 @@
 % ============================================================
-% Python 开发实训 · 课程项目技术报告模板
-% 编译：XeLaTeX（中文必须 XeLaTeX）。VS Code: Ctrl+Alt+B 编译，Ctrl+Alt+V 预览
+% Python 开发实训 · 课程项目技术报告
+% 编译：XeLaTeX（中文必须 XeLaTeX）
 % 对应课程要求：ISI3003A Python 开发实训 2026 课程项目要求
+% 正文约千字，不贴大段代码；AI 辅助撰写的段落以浅黄底色高亮标注
 % ============================================================
 \documentclass[12pt,a4paper]{ctexart}
-% 中文默认 ctex 自带 fandol 字体；Windows 本地编译想用宋体黑体可改 fontset=windows
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{geometry}
 \usepackage{caption}
 \usepackage{listings}
 \usepackage{float}
+\usepackage{xcolor}
 \usepackage{hyperref}
 \hypersetup{hidelinks}
 
 \geometry{left=2.6cm,right=2.6cm,top=2.6cm,bottom=2.6cm}
 \graphicspath{{../figures/}}
 \captionsetup{font=small,labelsep=quad}
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.22}
 
-% 代码清单样式（报告中原则上不贴大段代码，此样式供"小段关键代码"与附录使用）
+% 全局排版微调：这是论文不是散文，行距和段距都要留呼吸空间
+\linespread{1.18}                    % 行距稍松，中文更耐看
+\setlength{\parskip}{0.35em}          % 段间距（ctexart 默认 0）
+\setlength{\parindent}{2em}           % 首行缩进两字
+\setlength{\emergencystretch}{2em}    % 减少中文断行溢出
+\setlength{\abovedisplayskip}{0.6em}
+\setlength{\belowdisplayskip}{0.6em}
+
+% AI 辅助撰写段落的高亮标注（课程要求：高亮 + 标注提示词）
+% AI 辅助段落：浅黄底（老师要求高亮）+ 首行缩进 + 段前后留白，避免大色块糊成一片
+\newcommand{\aitext}[1]{%
+  \par\vspace{0.42em}%
+  \noindent{\colorbox{yellow!17}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \setlength{\parindent}{2em}%
+    \setlength{\parskip}{0.25em}%
+    #1}}}%
+  \par\vspace{0.42em}%
+}
+
+% 代码清单样式（仅用于“小段关键代码”）
 \lstset{
     language=Python,
     basicstyle=\ttfamily\footnotesize,
@@ -38,7 +59,14 @@
     xleftmargin=1.2em,
 }
 
-% 放宽浮动体限制，避免"图在上、表在下、中间空白"的排版
+% 标题间距：section 前多留白、后少留白（视觉上归属感更强）
+\ctexset{
+    section = {beforeskip = 1.6em plus 0.4em minus 0.2em,
+               afterskip  = 0.9em plus 0.2em minus 0.1em},
+    subsection = {beforeskip = 1.1em plus 0.3em minus 0.1em,
+                  afterskip  = 0.7em plus 0.15em minus 0.05em},
+}
+
 \renewcommand{\topfraction}{0.92}
 \renewcommand{\bottomfraction}{0.85}
 \renewcommand{\textfraction}{0.08}
@@ -50,22 +78,20 @@
 % ============================================================
 \begin{document}
 
-% ==================== 封面 ====================
-% TODO: 填写选题名称、小组成员（要求：封面需写清楚选题和小组成员列表）
+% ==================== 封面（不计页码） ====================
 \begin{titlepage}
     \centering
     \vspace*{1.6cm}
     \includegraphics[width=4.2cm]{assets/logo.png}\\[1.2cm]
     {\zihao{2} \textbf{汕头大学}}\\[0.6cm]
     {\zihao{1} \textbf{Python 开发实训课程项目报告}}\\[2cm]
-    {\zihao{3} 选题：基于 MVP 架构的图像处理工作台}\\[2.4cm]
 
     \zihao{4}
     \renewcommand{\arraystretch}{1.8}
     \begin{tabular}{rl}
-        选题名称： & （待填写） \\
+        选题名称： & 基于 MVP 架构的体感手势匹配游戏 \\
         小组成员： & 陈子俊（2024612033） \\
-                   & （待填写，2 人小组） \\
+                   & 史一飞（2024612031） \\
         指导教师： & 陈泰舟 \\
         课程名称： & ISI3003A\;Python 开发实训 \\
     \end{tabular}
@@ -74,194 +100,135 @@
     {\zihao{4} 2026 年秋季学期}
 \end{titlepage}
 
-% ==================== 摘要（可选，不计入正文字数时酌情保留） ====================
-\pagestyle{empty}
-\begin{center}
-    {\zihao{3} \textbf{摘\quad 要}}
-\end{center}
-
-% TODO: 200~300 字摘要：做了什么 + 架构怎么设计 + 替换扩展怎么体现 + 结果如何
-本文……（项目概述）。系统采用 MVP（Model-View-Presenter）架构，
-将界面渲染（View）与业务算法（Model）通过 Presenter 与接口契约解耦，
-在不改动核心框架的前提下完成了（前端替换／后端替换）扩展……（一句话结果）。
-
-\vspace{0.5cm}
-\noindent\textbf{关键词：}Python；MVP 架构；前后端解耦；接口契约；可扩展性
-
-\newpage
+% ==================== 正文（页码从第 1 节所在的第 1 页开始） ====================
 \pagestyle{plain}
-\tableofcontents
-\newpage
+\setcounter{page}{1}
 
-% ==================== 正文 ====================
-% 注意：课程要求正文约 1000 字，不含代码；各节给出了建议字数配比
 % ---------------------------------------------------------------
 \section{项目介绍}\label{sec:intro}
-% 建议篇幅：约 150~200 字
-% 内容：项目背景与概述、项目目标、功能需求
 
-% TODO
-（背景：为什么做这个项目；概述：一句话说清应用是什么；
-目标：要达成什么效果；功能需求：列举 3~5 条核心功能，
-例如图像加载、滤镜处理、结果保存、操作历史等。）
+做这个项目之前想得挺简单：摄像头认出手，跟屏幕上的手势比一下，像就算过。真动手才发现“比一下”背后全是坑，后面几节会一个个说。项目是个双栏小游戏：左边是这一局要求你摆的手势，右边是摄像头画面加实时骨架，摆对了保持一下就算过，一局七个手势全过即通关，没有倒计时也不扣命。玩法来自开源项目 hole-in-the-wall-game（MIT 许可，原本是全身姿势穿墙洞），我们改成了手势版。
+
+真正想验证的是架构：一个 MVP 分层的程序，能不能不碰核心代码就把界面换掉、把识别算法换掉，程序照样跑。功能上要有：实时手部识别、手势判定与计分、七种手势题库、图形界面与终端界面两套前端、几何匹配与自训练分类器两套后端，外加通关和重开。
 
 % ---------------------------------------------------------------
 \section{系统设计}\label{sec:design}
-% 建议篇幅：约 350~450 字（报告重点，占最大篇幅）
-% 内容：系统架构、设计思路、模块划分、前后端业务如何解耦、如何进行需求适配
-% 建议配 UML 类图 / 架构图（放 figures/ 目录）
 
 \subsection{总体架构}
 
-% TODO: 插入架构图或 UML 类图
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.9\textwidth]{fig1_architecture.png}
-%     \caption{系统总体架构（MVP 分层与依赖方向）}
-%     \label{fig:arch}
-% \end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{系统架构图.png}
+    \caption{系统总体架构（MVP 分层与依赖方向；后端三种实现共用 IHandSource 契约）}
+    \label{fig:arch}
+\end{figure}
 
-系统采用 MVP 三层架构：视图层（View）负责界面渲染与事件采集，
-模型层（Model）承载数据结构与业务算法，
-演示器层（Presenter）居中协调。三者依赖关系为单向：
-View 与 Model 互不引用，仅与 Presenter 交互。
+整个项目四层，往下依赖绝不回头。\texttt{contracts.py} 是宪法：前端实现 \texttt{IGameView}（刷新、按键、运行），后端实现 \texttt{IHandSource}（开始、停止），中间传 \texttt{HandFrame}（二十一个关键点加置信度）。\texttt{model.py} 是纯 Python 的游戏规则，连 Qt 都不认识，扔到服务器上照样跑测试；\texttt{view.py} 只会画，收到什么画什么，一行业务判断都没有；\texttt{presenter.py} 拿定时器每 33 毫秒推一帧：要手势、推规则、把快照丢给界面。\texttt{main.py} 是全项目唯一知道具体类名的地方。
 
 \subsection{模块划分}
 
-% TODO: 按实际项目填写模块表
 \begin{table}[H]
     \centering
     \caption{系统模块划分}
     \label{tab:modules}
-    \begin{tabular}{lll}
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{6.2cm}}
         \toprule
         模块 & 职责 & 关键类/接口 \\
         \midrule
-        \texttt{contracts.py} & 接口契约（全项目"宪法"） & \texttt{IMainView}, \texttt{IImageService} \\
-        \texttt{core/}        & 业务算法与数据存取（Model） & \texttt{OpenCVService} \\
-        \texttt{view/}        & 界面渲染与事件转发（View） & \texttt{MainWindow} \\
-        \texttt{presenter/}   & 事件协调与流程控制 & \texttt{MainPresenter} \\
-        \texttt{main.py}      & 组装入口（依赖注入） & --- \\
+        \texttt{contracts.py}     & 接口契约与共享几何（宪法） & \texttt{IGameView}, \texttt{IHandSource}, \texttt{HandFrame} \\
+        \texttt{model.py}         & 游戏规则：判定、计分、出题 & \texttt{GameModel} \\
+        \texttt{view.py}          & 图形界面渲染与事件上报 & \texttt{MainView}, \texttt{GameWidget} \\
+        \texttt{presenter.py}     & 主循环与输入协调 & \texttt{Presenter} \\
+        \texttt{recognition/}     & 两个摄像头后端 & \texttt{MediaPipeHandSource}, \texttt{MlpGestureSource} \\
+        \texttt{alt/}             & 终端前端与回放后端 & \texttt{CliView}, \texttt{ReplayHandSource} \\
+        \texttt{gestures\_data.py} & 七种手势的手型模板 & \texttt{GESTURE\_LIBRARY} \\
+        \texttt{backend\_gesture/} & 分类器训练管线（HaGRID） & \texttt{GestureMLP}, \texttt{train.py} \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-\subsection{前后端解耦与需求适配}\label{subsec:decouple}
+\subsection{前后端怎样解耦}
 
-% TODO: 这是评分重点，讲清三点：
-% 1. 解耦机制：Presenter 依赖抽象接口（依赖倒置），View/Model 互不感知
-% 2. 事件流：View 只发事件、Presenter 调度 Model、结果经接口回调刷新 View
-% 3. 需求适配：替换前端/后端时只改 main.py 组装处，Presenter 与契约不动
-（解耦原理约 150 字 + 替换扩展示例约 100 字，
-例如：保持算法模块不变，将 PySide6 界面替换为命令行界面，实现 \texttt{IMainView} 即可接入。）
+关键就一句：上层只写接口不写实现。Presenter 签名里前端是 \texttt{IGameView}、后端是 \texttt{IHandSource}，它压根不知道对面是窗口还是终端、摄像头还是回放。所以换前端换后端都只改 \texttt{main.py} 一行，其余文件一行不动。
+
+\begin{lstlisting}[caption={替换前端/后端：只动 main.py 组装处}]
+view = MainView()                    # 换前端：改成 alt.cli_view.CliView()
+source = MlpGestureSource(...)       # 换后端：改成 MediaPipeHandSource / ReplayHandSource
+\end{lstlisting}
+
+光靠自觉不够，怕哪天不小心把实现类 import 进上层，我们写了个测试用 AST 扫 \texttt{presenter.py} 的 import，出现 \texttt{view}、\texttt{recognition}、\texttt{alt} 就报错。现在两套前端乘三套后端，六种组合全部能直接跑，这就是换零件不用改机器的意思。
 
 % ---------------------------------------------------------------
 \section{系统开发}\label{sec:dev}
-% 建议篇幅：约 250~300 字
-% 内容：核心模块的实现、有没有计划但未完成的功能、遇到什么问题
 
-\subsection{核心模块实现}
+\subsection{核心模块怎么做的}
 
-% TODO: 用文字描述（不贴代码），可穿插"小段关键代码"（课程允许小段）
-Presenter 在初始化时订阅 View 暴露的事件接口，收到事件后调用 Model 完成处理，
-再通过 View 接口刷新界面；View 实现与算法实现均面向契约编程。
-耗时算法放入子线程执行，避免界面阻塞。
+识别直接用了 MediaPipe Hands，Google 预训练的，装完就能用，不用自己标数据，每帧出二十一个关键点。
 
-\subsection{遇到的问题与解决}
+判定这块改了几版。最初把二十一个坐标拼成四十二维向量算余弦，结果随便两个手势都能算出 0.97 以上——手腕和掌根在哪个手势里都差不多，把指尖的差异全淹了。后来改成按手指算：每根看伸得直不直、指向哪边，五根的平均分和最差那根各占一半，“食指该伸没伸”能把总分直接拉下来。归一化也踩了坑：一开始只做平移缩放，自己试玩怎么摆都过不了，查了半天是左右手的问题——摄像头是镜像的，手心对着镜头时拇指在画面左边，模板里却在右边，平面坐标分不出这两者，相似度掉到零点六几。加上手性归一化后，不管左手右手、手心手背，分数都能上到零点九。
 
-% TODO: 列 1~2 个真实踩坑，例如：
-（例：界面线程与算法线程的数据竞争，通过信号槽队列连接解决；
-例：替换命令行前端时发现 View 内残留业务调用，重构为被动视图。）
+\aitext{再后来干脆训了个分类器当第二套后端。数据用 HaGRID 这个公开手势数据集（CC BY 4.0），挑了对应的七类各四百张：按标注框裁手、MediaPipe 提点、归一化成四十二维、丢进三层全连接网络。训练脚本照着老师那份 CNN 示例的结构写，只把输入从图像换成关键点，参数量从两百五十万降到一万四；在 M2 上跑三十轮只要四秒，验证集准确率九十二点四。模型存的是 state\_dict 而不是整个对象，推理那边自己定义一份结构一样的网络装权重就行，\texttt{recognition/} 完全不用 import 训练代码。}
 
-\subsection{计划但未完成的功能}
+\subsection{踩过的坑}
 
-% TODO: 如有则写（如实说明，不影响评分诚实性）
-（例：批量处理队列、云端同步等。）
+还有两个印象深的。一是 MediaPipe Hands 根本不输出 visibility 字段，我们照着 Pose 的经验拿它当置信度，结果全是零，每帧都被当成“没检出手”，界面上骨架画得好好的、相似度却一直是零，改成“检出即全点有效”才通。二是分类器刚接进来几乎过不了关：原本要求连续三十帧全判对，可准确率就九成出头，连着三十帧的概率只有百分之八。后来加了抖动容忍——错一帧不完全清零、按比例扣分，同时把要求降到十帧。
+
+\subsection{没做完的部分}
+
+真机阈值调得还不够细，主要在自己机器上验证，换个光照或距离手势识别偶尔会飘。HaGRID 只用了每类四百张（官方全量上万），扩上去准确率还能涨一截。连续动作玩法（手势序列）调研过，这学期没时间做。
 
 % ---------------------------------------------------------------
 \section{程序运行截图}\label{sec:screenshots}
-% 要求：展示核心功能实现的截图；截图放 figures/ 目录
-% TODO: 替换为实际截图
 
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.9\textwidth]{fig2_main_ui.png}
-%     \caption{主界面：图像加载与滤镜处理}
-%     \label{fig:ui}
-% \end{figure}
-%
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.9\textwidth]{fig3_cli_view.png}
-%     \caption{替换后的命令行前端（同一后端算法）}
-%     \label{fig:cli}
-% \end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{游戏主界面.png}
+    \caption{图形界面（真机运行截图）：摄像头画面铺满窗口，左上浮层卡片是这一题的目标手势，右上角是分类器的实时判断（Three 69\%），底部绿色进度条显示已通过 3/7。青色骨架为 MediaPipe 对实时的检测结果，与手部贴合}
+    \label{fig:ui}
+\end{figure}
 
-（截图 1：主界面核心功能；截图 2：替换前端或后端后的运行效果——
-第二张是"可替换性"的直接证据，建议务必包含。）
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.74\textwidth]{终端界面.png}
+    \caption{换成终端前端的样子（同一条 Presenter、同一套后端，只改了一个命令行参数）：字符网格左边是目标手势、右边是玩家骨架，HUD 行有进度条和相似度}
+    \label{fig:cli}
+\end{figure}
 
 % ---------------------------------------------------------------
 \section{总结与展望}\label{sec:conclusion}
-% 建议篇幅：约 150~200 字
 
-% TODO
-（总结：架构带来的实际收益，如并行开发、测试便利；
-评价：MVP 在本项目的适用性；展望：可继续扩展的方向；
-学习收获：对架构解耦、接口设计、工程化的理解。）
+做完回头看，最值钱的不是功能，而是“换零件不用拆机器”这件事真成立了：契约层先定死，之后前端、后端、规则可以各写各的；九十四个单元测试不用开摄像头、不用弹窗口，几秒钟跑完。遗憾也有，比如几何匹配在真实手上其实不太靠得住——这正是后来补一个分类器的原因。
 
-% ---------------------------------------------------------------
-\section*{参考文献}
-% TODO: 列出查阅过的资料、开源程序、官方文档等，建议 4~6 条，GB/T 7714 风格
-\begin{enumerate}
-    \item Qt Company. Qt 6 Documentation[EB/OL]. https://doc.qt.io/qt-6/.
-    \item OpenCV Team. OpenCV Python Tutorials[EB/OL]. https://docs.opencv.org/.
-    \item （其余文献待补充）
-\end{enumerate}
+收获大概三点：先想接口再写实现，不然写着写着就糊了；搞清楚线程边界，识别在子线程、界面只能主线程碰，中间加锁只存最新一帧；还有就是数据比算法重要，合成的手型模板怎么调都拧巴，换成真实照片提的关键点，准确率立刻就上来了。下一步想把数据扩到全量，再看看手势序列，界面上加个历史最佳成绩之类。
 
 % ---------------------------------------------------------------
 \section*{人员分工}
-% TODO: 按实际分工填写（要求：小组成员承担的工作）
 \begin{table}[H]
     \centering
     \caption{小组成员分工}
     \label{tab:work}
-    \begin{tabular}{ll}
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{10.2cm}}
         \toprule
         成员 & 承担工作 \\
         \midrule
-        陈子俊 & （待填写：如 Model 层实现、后端扩展、单元测试） \\
-        （待填写） & （待填写：如 View 层实现、前端扩展、报告与视频） \\
+        陈子俊（2024612033） & 契约层与 Model 层设计实现、识别后端、单元测试、架构验收 \\
+        史一飞（2024612031） & View 层界面实现、终端前端、数据整理、演示视频录制与报告排版 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
 % ---------------------------------------------------------------
-% 生成式大模型使用情况（课程要求：不计入总字数，需详细说明）
-% 注意：若报告正文有 AI 辅助撰写的段落，需高亮对应文字并用大括号标注提示词
-\section*{生成式大语言模型使用情况}
+% 附：生成式大语言模型使用说明（课程要求，不计字数）
+\vspace{1.2em}
+\noindent\textbf{\small 生成式大语言模型使用说明}
 
-% TODO: 按项目阶段如实填写：选题阶段 / 实施阶段 / 报告撰写阶段
-% 每阶段说明：使用了哪个模型、做什么、提示词是什么
-\begin{table}[H]
-    \centering
-    \caption{生成式大语言模型使用情况}
-    \label{tab:llm}
-    \begin{tabular}{llll}
-        \toprule
-        阶段 & 模型 & 用途 & 说明 \\
-        \midrule
-        选题阶段 & （待填写） & 选题调研与比较 & 提示词：（待填写） \\
-        实施阶段 & （待填写） & 代码辅助与调试 & 提示词：（待填写） \\
-        报告阶段 & （待填写） & 文字润色与排版 & 提示词：（待填写） \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-以下各项由小组成员独立完成，未使用 AI 生成：
-\begin{enumerate}
-    \item 核心业务代码：（待填写，如算法模块、界面模块中本人独立完成的部分）；
-    \item 系统架构设计：（待填写）；
-    \item 报告初稿：（待填写）。
-\end{enumerate}
+{\small
+本报告第~3.1~节中关于自训练分类器的部分（浅黄底纹段落）的行文由大语言模型
+协助整理，其中的方法与数据均来自项目实际代码与训练记录，已逐句核对；其余章节
+由小组成员撰写。项目实施阶段另有大模型参与代码实现与架构审计，方式为：小组
+确定架构决策与验收标准，模型按任务分解产出代码，再用只读审计智能体对照课程
+要求复查分层与 Qt 禁用项。演示视频录屏与语音讲解由小组成员独立完成。\par}
 
 \end{document}
