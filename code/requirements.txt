@@ -1,0 +1,7 @@
+# 课程提交要求：pip 环境管理配套依赖清单（pip install -r requirements.txt）
+PySide6-Essentials>=6.6     # 前端 GUI（Qt6；Essentials 足够，无需 Addons）
+numpy>=1.24                 # 数值计算
+opencv-python>=4.8          # 摄像头取流（MediaPipe 后端需要）
+mediapipe>=0.10             # 姿态识别（预训练模型，无需自训练）
+pytest>=7.0                 # 单元测试
+torch>=2.0                 # MLP 手势分类器训练与推理（Apple Silicon 自动用 MPS）
