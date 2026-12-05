@@ -25,6 +25,9 @@ build/
 .DS_Store
 Thumbs.db
 
+# 训练数据与中间产物（体积大，可再生；生成方法见 code/README.md）
+dataset/
+
 # 运行产物与临时文件
 output/
 output.txt
