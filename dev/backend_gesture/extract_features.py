@@ -5,7 +5,11 @@ import argparse
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.path.join(_HERE, "..", "..")
+_CODE = os.path.join(_ROOT, "code")
+sys.path.insert(0, os.path.abspath(_CODE))
+sys.path.insert(0, os.path.abspath(os.path.join(_HERE, "..")))
 
 import cv2
 import numpy as np

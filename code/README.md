@@ -24,11 +24,6 @@ code/
 ├── alt/                 # 替换实现
 │   ├── cli_view.py          # 终端字符前端
 │   └── replay_hand_source.py # JSON 帧回放后端
-├── backend_gesture/     # 分类器训练管线（HaGRID 数据集）
-│   ├── dataset.py           # 42 维特征 Dataset
-│   ├── classifier.py        # MLP 结构（42→128→64→7）
-│   ├── extract_features.py  # 图像 → 关键点特征
-│   └── train.py             # 训练脚本
 ```
 
 
@@ -62,11 +57,11 @@ python -m pytest dev/tests -q    # 94 用例，约 3 秒
 #    放到 ../dataset/hagrid_7cls/<类名>/（one 目录对应 point）
 
 # 2. 提取 42 维关键点特征
-python backend_gesture/extract_features.py \
+python ../dev/backend_gesture/extract_features.py \
     --data_root ../dataset/hagrid_7cls --out ../dataset/processed --per-class 400
 
 # 3. 训练（Apple Silicon 自动用 MPS，约 4 秒）
-python backend_gesture/train.py -data_path ../dataset/processed -epoch 30
+python ../dev/backend_gesture/train.py -data_path ../dataset/processed -epoch 30
 
 # 4. 重新生成左栏展示用的手势模板
 python ../dev/tools/build_gesture_templates.py

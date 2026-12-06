@@ -107,7 +107,7 @@
 % ---------------------------------------------------------------
 \section{项目介绍}\label{sec:intro}
 
-做这个项目之前想得挺简单：摄像头认出手，跟屏幕上的手势比一下，像就算过。真动手才发现“比一下”背后全是坑，后面几节会一个个说。项目是个双栏小游戏：左边是这一局要求你摆的手势，右边是摄像头画面加实时骨架，摆对了保持一下就算过，一局七个手势全过即通关，没有倒计时也不扣命。玩法来自开源项目 hole-in-the-wall-game（MIT 许可，原本是全身姿势穿墙洞），我们改成了手势版。
+做这个项目之前想得挺简单：摄像头认出手，跟屏幕上的手势比一下，像就算过。本项目是个双栏小游戏：左边是这一局要求你摆的手势，右边是摄像头画面加实时骨架，摆对了保持一下就算过，一局七个手势全过即通关，没有倒计时也不扣命。玩法来自开源项目 hole-in-the-wall-game（MIT 许可，原本是全身姿势穿墙洞），我们改成了手势版。
 
 真正想验证的是架构：一个 MVP 分层的程序，能不能不碰核心代码就把界面换掉、把识别算法换掉，程序照样跑。功能上要有：实时手部识别、手势判定与计分、七种手势题库、图形界面与终端界面两套前端、几何匹配与自训练分类器两套后端，外加通关和重开。
 
@@ -143,7 +143,7 @@
         \texttt{recognition/}     & 两个摄像头后端 & \texttt{MediaPipeHandSource}, \texttt{MlpGestureSource} \\
         \texttt{alt/}             & 终端前端与回放后端 & \texttt{CliView}, \texttt{ReplayHandSource} \\
         \texttt{gestures\_data.py} & 七种手势的手型模板 & \texttt{GESTURE\_LIBRARY} \\
-        \texttt{backend\_gesture/} & 分类器训练管线（HaGRID） & \texttt{GestureMLP}, \texttt{train.py} \\
+        \texttt{dev/backend\_gesture/} & 分类器训练管线（HaGRID，离线用） & \texttt{GestureMLP}, \texttt{train.py} \\
         \bottomrule
     \end{tabular}
 \end{table}

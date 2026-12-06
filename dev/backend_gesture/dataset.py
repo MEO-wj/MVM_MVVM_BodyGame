@@ -7,15 +7,17 @@ import sys
 import torch
 from torch.utils.data import Dataset
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.path.join(_HERE, "..", "..")
+_CODE = os.path.join(_ROOT, "code")
+sys.path.insert(0, os.path.abspath(_CODE))
+sys.path.insert(0, os.path.abspath(os.path.join(_HERE, "..")))
 
 # 7 类手势（HaGRID 标签 → 我们的标签名）
 GESTURE_CLASSES = ("palm", "fist", "like", "point", "peace", "three", "call")
 CLASS_TO_INDEX = {name: i for i, name in enumerate(GESTURE_CLASSES)}
 
-PROCESSED_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "dataset", "processed")
+PROCESSED_DIR = os.path.join(_ROOT, "dataset", "processed")
 
 
 class GestureDataset(Dataset):

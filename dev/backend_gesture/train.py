@@ -5,7 +5,11 @@ import argparse
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.path.join(_HERE, "..", "..")
+_CODE = os.path.join(_ROOT, "code")
+sys.path.insert(0, os.path.abspath(_CODE))
+sys.path.insert(0, os.path.abspath(os.path.join(_HERE, "..")))
 
 from torch.utils.data import random_split, DataLoader
 
@@ -34,9 +38,7 @@ def get_args_parser():
     parser.add_argument("-workers", dest="workers", default=0, type=int,
                         help="DataLoader 进程数（macOS spawn 模型下 0 即可，小数据集无收益）")
     parser.add_argument("-model_path", dest="model_path",
-                        default=os.path.join(
-                            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                            "assets", "mlp.pth"),
+                        default=os.path.join(_CODE, "assets", "mlp.pth"),
                         type=str, help="The model file to save or load")
     return parser.parse_args()
 
