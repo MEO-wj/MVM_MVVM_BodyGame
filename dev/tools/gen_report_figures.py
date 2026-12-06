@@ -17,6 +17,26 @@ def _ensure_out_dir():
 
 # fig1：架构图（matplotlib 绘制 MVP 分层与替换实现）
 
+def _trim_whitespace(path, pad=16):
+    """裁掉图片四周白边（报告里同样宽度下图更大）。"""
+    try:
+        from PIL import Image
+        import numpy as np
+        im = Image.open(path).convert("RGB")
+        a = np.array(im)
+        mask = (a < 245).any(axis=2)
+        rows = np.where(mask.any(axis=1))[0]
+        cols = np.where(mask.any(axis=0))[0]
+        if len(rows) == 0 or len(cols) == 0:
+            return path
+        box = (max(0, cols[0] - pad), max(0, rows[0] - pad),
+               min(im.width, cols[-1] + pad), min(im.height, rows[-1] + pad))
+        im.crop(box).save(path)
+    except Exception:
+        pass
+    return path
+
+
 def gen_architecture():
     import matplotlib
     matplotlib.use("Agg")
@@ -89,7 +109,7 @@ def gen_architecture():
     path = os.path.join(OUT_DIR, "系统架构图.png")
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
-    return path
+    return _trim_whitespace(path)
 
 
 # fig2/fig3：GUI / CLI 运行截图（同一 snapshot 喂两个前端 = 可替换性直接证据）
