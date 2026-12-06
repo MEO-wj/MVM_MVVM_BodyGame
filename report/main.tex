@@ -204,6 +204,7 @@ source = MlpGestureSource(...)       # 换后端：改成 MediaPipeHandSource / 
 实践过程中的收获大概有以下三点：先想接口再写实现；搞清楚线程边界，识别在子线程、界面只能主线程碰，中间加锁只存最新一帧；还有就是数据比算法重要，合成的手型模板怎么调都拧巴，换成真实照片提的关键点，准确率立刻就上来了。下一步想把数据扩到全量，再看看手势序列，界面上加个历史最佳成绩之类。
 
 % ---------------------------------------------------------------
+\newpage
 \section*{参考文献}
 
 \begin{enumerate}
@@ -221,20 +222,10 @@ source = MlpGestureSource(...)       # 换后端：改成 MediaPipeHandSource / 
           Perception Pipelines[C]. CVPR Workshops, 2019.
           \url{https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker}.
           \textbf{参考内容}：手部 21 关键点的预训练检测模型（Hands），作为全项目的手部识别基础。
-    \item A. Paszke, S. Gross, F. Massa, et al. PyTorch: An Imperative Style,
-          High-Performance Deep Learning Library[C]. NeurIPS, 2019.
-          \url{https://pytorch.org/docs/}.
-          \textbf{参考内容}：分类器训练与推理框架，含 Apple Silicon 的 MPS 后端。
-    \item Qt Group. Qt 6 / PySide6 Documentation[EB/OL]. \url{https://doc.qt.io/qt-6/}.
-          \textbf{参考内容}：图形界面的绘制、事件与定时器机制（\texttt{startTimer}/\texttt{timerEvent}）。
-    \item Python Software Foundation. Python 3.9 Documentation[EB/OL].
-          \url{https://docs.python.org/3.9/}.
-    \item 陈泰舟. ISI3003A Python 开发实训课程项目要求与 MVP 架构范本[Z]. 汕头大学, 2026.
-          \textbf{参考内容}：项目架构约束（分层职责、接口约定、禁用 Signal/Slot/QTimer），
-          以及教师提供的手势识别示例代码（\texttt{dev/examples/}）。
 \end{enumerate}
 
 % ---------------------------------------------------------------
+\newpage
 \section*{人员分工}
 \begin{table}[H]
     \centering
