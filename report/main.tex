@@ -118,8 +118,8 @@
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{系统架构图.png}
-    \caption{系统总体架构（MVP 分层与依赖方向；后端三种实现共用 IHandSource 契约）}
+    \includegraphics[width=0.98\textwidth]{系统架构图-学术重绘.png}
+    \caption{系统总体架构：\texttt{main.py} 组装时把具体实现注入 Presenter；左侧为视图实现（\texttt{MainView} 与替换项 \texttt{CliView}），右侧为手势输入实现（几何匹配、自训练分类器、JSON 回放三种后端），分别实现契约层的 \texttt{IGameView} 与 \texttt{IHandSource} 接口；右下虚线表示离线训练产出的分类器权重供 \texttt{MlpGestureSource} 加载}
     \label{fig:arch}
 \end{figure}
 
