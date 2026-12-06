@@ -29,10 +29,6 @@ code/
 │   ├── classifier.py        # MLP 结构（42→128→64→7）
 │   ├── extract_features.py  # 图像 → 关键点特征
 │   └── train.py             # 训练脚本
-├── tools/               # 产物再生脚本（非运行时依赖）
-│   ├── build_gesture_templates.py  # 生成 assets/gestures.json
-│   ├── gen_sfx.py                  # 生成 assets/sfx/*.wav
-│   └── gen_report_figures.py       # 生成报告插图
 ```
 
 
@@ -73,7 +69,7 @@ python backend_gesture/extract_features.py \
 python backend_gesture/train.py -data_path ../dataset/processed -epoch 30
 
 # 4. 重新生成左栏展示用的手势模板
-python tools/build_gesture_templates.py
+python ../dev/tools/build_gesture_templates.py
 ```
 
 数据集与中间产物放在 `dataset/`（已加入 `.gitignore`，不入库）。

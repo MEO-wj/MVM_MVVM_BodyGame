@@ -9,7 +9,7 @@ import wave
 import numpy as np
 
 SFX_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                       "assets", "sfx")
+                       "..", "code", "assets", "sfx")
 SAMPLE_RATE = 22050
 
 

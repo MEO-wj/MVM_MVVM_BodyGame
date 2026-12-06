@@ -4,7 +4,8 @@
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CODE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", "code")
+sys.path.insert(0, os.path.abspath(CODE))
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                        "..", "figures")

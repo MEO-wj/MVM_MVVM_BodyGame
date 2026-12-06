@@ -12,7 +12,7 @@ ISI3003A Python 开发实训课程项目。
 ```
 项目根/
 ├── code/        # 源代码（MVP 分层 + 两个替换实现）
-├── dev/         # 开发材料：单元测试、老师示例代码（不参与运行）
+├── dev/         # 开发材料：单元测试、老师示例、产物再生脚本（不参与运行）
 ├── dataset/     # 训练数据与中间产物（不入库，可由脚本重建）
 ├── docs/        # 课程要求 PDF、演示视频讲解稿
 ├── figures/     # 报告插图
@@ -48,9 +48,10 @@ python main.py --view cli --source replay    # 终端界面 + 回放数据，零
 python -m pytest ../dev/tests -q   # 94 用例，不启动 GUI、不开摄像头
 ```
 
-**模型与数据**：仓库已附带训练好的 `code/assets/mlp.pth`（60 KB）与手势模板
-`code/assets/gestures.json`，装完依赖即可直接运行，无需自行训练。若要从头复现
-训练过程，见 `code/README.md` 的「训练」一节（需另下载 HaGRID 数据集，
+**模型与数据**：仓库已附带训练好的 `code/assets/mlp.pth`（60 KB）、手势模板
+`code/assets/gestures.json` 与音效，装完依赖即可直接运行，无需训练或生成任何产物。
+若要从头复现训练或重新生成产物，见 `code/README.md` 的「训练」一节
+（`dev/tools/` 下是模板/音效/插图的再生脚本；训练需另下载 HaGRID 数据集，
 `dataset/` 目录不入库）。
 
 ## 小组成员

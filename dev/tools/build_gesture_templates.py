@@ -5,7 +5,8 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CODE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", "code")
+sys.path.insert(0, os.path.abspath(CODE))
 
 # HaGRID 训练类别 → 游戏手势名（与 recognition/mlp_hand_source.MLP_TO_GAME 一致）
 CLASS_MAP = {
@@ -23,8 +24,7 @@ HINTS = {
     "Six": "拇指+小指伸出，其余三指握起",
 }
 
-OUT_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                        "assets", "gestures.json")
+OUT_PATH = os.path.join(os.path.abspath(CODE), "assets", "gestures.json")
 PROCESSED = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                          "..", "dataset", "processed")
 
