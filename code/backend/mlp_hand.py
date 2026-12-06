@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""第三后端：自训练 MLP 手势分类器（实现 contracts.IHandSource 装饰器）。"""
+"""第三后端：自训练 MLP 手势分类器"""
 
 import json
 import os
