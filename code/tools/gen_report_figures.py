@@ -85,7 +85,7 @@ def gen_architecture():
     ax.set_title("体感手势匹配游戏 · MVP 架构与替换扩展（虚线 = 同一契约的替换实现）",
                  fontsize=12.5)
     fig.tight_layout()
-    path = os.path.join(OUT_DIR, "系统架构图-学术重绘.png")
+    path = os.path.join(OUT_DIR, "系统架构图.png")
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
     return path
