@@ -119,7 +119,7 @@
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.98\textwidth]{系统架构图.png}
-    \caption{系统总体架构：\texttt{main.py} 组装时把具体实现注入 Presenter；左侧为视图实现（\texttt{MainView} 与替换项 \texttt{CliView}），右侧为手势输入实现（几何匹配、自训练分类器、JSON 回放三种后端），分别实现契约层的 \texttt{IGameView} 与 \texttt{IHandSource} 接口；右下虚线表示离线训练产出的分类器权重供 \texttt{MlpGestureSource} 加载}
+    \caption{系统总体架构}
     \label{fig:arch}
 \end{figure}
 
@@ -184,14 +184,14 @@ source = MlpGestureSource(...)       # 换后端：改成 MediaPipeHandSource / 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.78\textwidth]{游戏主界面.png}
-    \caption{图形界面（真机运行截图）：摄像头画面铺满窗口，左上浮层卡片是这一题的目标手势，右上角是分类器的实时判断（Three 69\%），底部绿色进度条显示已通过 3/7。青色骨架为 MediaPipe 对实时的检测结果，与手部贴合}
+    \caption{图形界面运行效果}
     \label{fig:ui}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.74\textwidth]{终端界面.png}
-    \caption{换成终端前端的样子（同一条 Presenter、同一套后端，只改了一个命令行参数）：字符网格左边是目标手势、右边是玩家骨架，HUD 行有进度条和相似度}
+    \caption{终端界面运行效果}
     \label{fig:cli}
 \end{figure}
 
