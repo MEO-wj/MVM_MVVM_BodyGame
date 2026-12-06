@@ -9,15 +9,16 @@ ISI3003A Python 开发实训课程项目。
 
 ## 目录结构
 
+按课程提交要求组织：
+
 ```
-项目根/
-├── code/        # 源代码（MVP 分层 + 两个替换实现）
-├── dev/         # 开发材料：单元测试、训练管线、老师示例、产物生成脚本（不参与运行）
-├── dataset/     # 训练数据与中间产物（不入库，可由脚本重建）
-├── docs/        # 课程要求 PDF、演示视频讲解稿
-├── figures/     # 报告插图
-└── report/      # 技术报告（main.tex / main.pdf）
+[MVM_MVVM_BodyGame]/
+├── code/        # 源代码（含 README、requirements.txt）
+├── report.pdf   # 技术报告
+└── demo.mp4     # 演示视频（录制后放入）
 ```
+
+开发过程材料（单元测试、训练管线、数据集、报告 LaTeX 源、插图源文件）未包含在提交包内。
 
 ## 部署与运行
 
@@ -48,11 +49,8 @@ python main.py --view cli --source replay    # 终端界面 + 回放数据，零
 python -m pytest ../dev/tests -q   # 94 用例，不启动 GUI、不开摄像头
 ```
 
-**模型与数据**：仓库已附带训练好的 `code/assets/mlp.pth`（60 KB）、手势模板
-`code/assets/gestures.json` 与音效，装完依赖即可直接运行，无需训练或生成任何产物。
-若要从头复现训练或重新生成产物，见 `code/README.md` 的「训练」一节
-（`dev/tools/` 下是模板/音效/插图的再生脚本；训练需另下载 HaGRID 数据集，
-`dataset/` 目录不入库）。
+**模型与数据**：已附带训练好的 `code/assets/mlp.pth`（60 KB）、手势模板
+`code/assets/gestures.json` 与音效，装完依赖即可直接运行，无需训练。
 
 ## 小组成员
 

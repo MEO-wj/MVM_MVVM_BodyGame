@@ -38,32 +38,4 @@ python main.py --threshold 0.9 --hold 15     # 判定阈值（默认 0.85）与�
 
 ## 测试
 
-单元测试与老师示例代码放在仓库根目录的 `dev/` 下（不参与运行）：
-
-```bash
-cd ..                            # 到仓库根目录
-python -m pytest dev/tests -q    # 94 用例，约 3 秒
-```
-
-## 训练（可选，重建 assets/mlp.pth）
-
-仓库已附带训练好的模型与模板，正常运行不需要这一步。要从头复现：
-
-```bash
-# 1. 下载 HaGRID 采样集（CC BY 4.0）
-#    Kaggle: innominate817/hagrid-sample-30k-384p （约 860 MB）
-#    解压后把 train_val_{palm,fist,peace,one,like,three,call} 七个目录
-#    放到 ../dataset/hagrid_7cls/<类名>/（one 目录对应 point）
-
-# 2. 提取 42 维关键点特征
-python ../dev/backend_gesture/extract_features.py \
-    --data_root ../dataset/hagrid_7cls --out ../dataset/processed --per-class 400
-
-# 3. 训练（Apple Silicon 自动用 MPS，约 4 秒）
-python ../dev/backend_gesture/train.py -data_path ../dataset/processed -epoch 30
-
-# 4. 重新生成左栏展示用的手势模板
-python ../dev/tools/build_gesture_templates.py
-```
-
-数据集与中间产物放在 `dataset/`（已加入 `.gitignore`，不入库）。
+单元测试共 94 个（不启动 GUI、不开摄像头），开发期随源码维护，未包含在提交包中。
