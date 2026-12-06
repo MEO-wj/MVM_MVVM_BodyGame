@@ -183,7 +183,7 @@ def test_view_receives_same_snapshot_object_semantics(parts):
 # ---------------------------------------------------------------------------
 
 def test_presenter_depends_only_on_contracts():
-    """架构验收：presenter 的真实 import 不得指向具体实现（view/recognition/alt）。"""
+    """架构验收：presenter 的真实 import 不得指向具体实现（view/backend/alt）。"""
     import ast
 
     tree = ast.parse(open(presenter_module.__file__, encoding="utf-8").read())
@@ -195,5 +195,5 @@ def test_presenter_depends_only_on_contracts():
             if node.module:
                 imported.append(node.module)
     for name in imported:
-        assert not name.startswith(("view", "recognition", "alt")), \
+        assert not name.startswith(("view", "backend", "alt")), \
             f"presenter 不应导入具体实现：{name}"

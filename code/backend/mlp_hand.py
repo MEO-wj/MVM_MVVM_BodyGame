@@ -22,7 +22,7 @@ def _build_mlp(torch, num_classes=len(("palm","fist","like","point","peace","thr
 
 # MLP 训练时的类别顺序（必须与 backend_gesture/dataset.py 的 GESTURE_CLASSES
 # 完全一致——模型输出第 i 维对应本元组第 i 项）。在此本地声明，使识别后端
-# 不依赖训练包（recognition 与 backend_gesture 是并列的后端实现，互不引用）。
+# 不依赖训练包（backend 与 backend_gesture 是并列实现，互不引用）。
 GESTURE_CLASSES = ("palm", "fist", "like", "point", "peace", "three", "call")
 
 # 模型与手势模板同为 assets/ 下的运行时资源
@@ -30,7 +30,7 @@ DEFAULT_MODEL_PATH = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
     "assets", "mlp.pth")
 
-# MLP 训练类别（HaGRID 命名） → 游戏手势库名（gestures_data.GESTURE_LIBRARY）。
+# MLP 训练类别（HaGRID 命名） → 游戏手势库名（model.GESTURE_LIBRARY）。
 # 两套命名源于数据源与游戏语义的差异，在此统一——Model 判定用游戏名比较。
 MLP_TO_GAME = {
     "palm": "Open",       # 张掌
@@ -92,7 +92,7 @@ class MlpGestureSource(IHandSource):
             return
         self._load_model()
 
-        from .mp_hand_source import MediaPipeHandSource  # 同包内导入
+        from .mp_hand import MediaPipeHandSource  # 同包内导入
 
         inner = MediaPipeHandSource(camera_index=self._camera_index, fps=self._fps)
         self._inner = inner

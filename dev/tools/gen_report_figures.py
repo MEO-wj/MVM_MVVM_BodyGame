@@ -65,7 +65,7 @@ def gen_architecture():
     # Presenter
     box(30, 18, 40, 7.5, "presenter.py  Presenter\n（只依赖契约抽象，30fps startTimer）", "#d4f0c0")
     # 底层：Model + 手势库 / 训练包 / 替换前端
-    box(30, 4, 19, 8, "model.py  Model\n（纯游戏逻辑）\ngestures_data.py", "#f3c9c0")
+    box(30, 4, 19, 8, "model.py  Model\n（规则 + 手势模板）", "#f3c9c0")
     box(52, 4, 20, 8, "backend_gesture/  训练\n(HaGRID + PyTorch MPS)", "#e6d5f2")
     box(2, 18, 24, 8, "alt/cli_view.py  CliView\n（替换前端，终端字符）", "#e8e8e8")
 
@@ -124,11 +124,11 @@ def _detect_hand_from_image(path):
 def _make_snapshot():
     """构造报告用 snapshot：真实手势照片 + MediaPipe 真实骨架。"""
     import os
-    from gestures_data import GESTURE_LIBRARY
+    from model import GESTURE_LIBRARY
     g = next(x for x in GESTURE_LIBRARY if x["name"] == "Victory")
     # 程序化构造一个玩家手（剪刀手），像素坐标在 640x480 帧内
     import math
-    from alt.replay_hand_source import _hand_at
+    from alt.replay import _hand_at
     pts = _hand_at(0.75)
     cx, cy, scale = 320.0, 240.0, 90.0
     pix = [(cx + x * scale, cy - y * scale) for x, y in pts]

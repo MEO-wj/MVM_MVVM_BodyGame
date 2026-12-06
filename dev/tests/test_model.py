@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
     os.path.dirname(os.path.abspath(__file__)))), "code"))
 
 from contracts import HandFrame, hand_confidence, normalize_hand  # noqa: E402
-from gestures_data import GESTURE_LIBRARY  # noqa: E402
+from model import GESTURE_LIBRARY  # noqa: E402
 from model import DEFAULT_HOLD_FRAMES, GameModel  # noqa: E402
 
 W, H = 800, 300
@@ -271,7 +271,7 @@ def test_calibration_no_hand_does_not_crash():
 
 def test_complete_after_all_gestures_passed():
     """一局内出题不重复，全部通过后进入通关态并停止推进。"""
-    from gestures_data import GESTURE_LIBRARY as LIB
+    from model import GESTURE_LIBRARY as LIB
     random.seed(3)
     m = GameModel(threshold=0.70, hold_frames=2, miss_decay=2)
     pts = tuple((float(i % 5) * 50 + 100, float(i // 5) * 50 + 100) for i in range(21))
@@ -295,7 +295,7 @@ def test_complete_after_all_gestures_passed():
 
 def test_no_target_repetition_within_round():
     """一局内不重复出同一道题（保证最多 len(库) 次通关）。"""
-    from gestures_data import GESTURE_LIBRARY as LIB
+    from model import GESTURE_LIBRARY as LIB
     random.seed(5)
     m = GameModel(threshold=0.70, hold_frames=1, miss_decay=1)
     pts = tuple((float(i % 5) * 50 + 100, float(i // 5) * 50 + 100) for i in range(21))
@@ -314,7 +314,7 @@ def test_reset_after_complete_allows_new_round():
     random.seed(7)
     m = GameModel(threshold=0.70, hold_frames=1, miss_decay=1)
     pts = tuple((float(i % 5) * 50 + 100, float(i // 5) * 50 + 100) for i in range(21))
-    from gestures_data import GESTURE_LIBRARY as LIB
+    from model import GESTURE_LIBRARY as LIB
     for _ in range(len(LIB)):
         snap = m.snapshot()
         if snap["completed"]:

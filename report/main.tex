@@ -137,12 +137,11 @@
         模块 & 职责 & 关键类/接口 \\
         \midrule
         \texttt{contracts.py}     & 接口契约与共享几何（宪法） & \texttt{IGameView}, \texttt{IHandSource}, \texttt{HandFrame} \\
-        \texttt{model.py}         & 游戏规则：判定、计分、出题 & \texttt{GameModel} \\
+        \texttt{model.py}         & 游戏规则与手势模板 & \texttt{GameModel}, \texttt{GESTURE\_LIBRARY} \\
         \texttt{view.py}          & 图形界面渲染与事件上报 & \texttt{MainView}, \texttt{GameWidget} \\
         \texttt{presenter.py}     & 主循环与输入协调 & \texttt{Presenter} \\
-        \texttt{recognition/}     & 两个摄像头后端 & \texttt{MediaPipeHandSource}, \texttt{MlpGestureSource} \\
+        \texttt{backend/}         & 两个摄像头后端 & \texttt{MediaPipeHandSource}, \texttt{MlpGestureSource} \\
         \texttt{alt/}             & 终端前端与回放后端 & \texttt{CliView}, \texttt{ReplayHandSource} \\
-        \texttt{gestures\_data.py} & 七种手势的手型模板 & \texttt{GESTURE\_LIBRARY} \\
         \texttt{dev/}\newline\texttt{backend\_gesture/} & 分类器训练管线（离线） & \texttt{GestureMLP}, \texttt{train.py} \\
         \bottomrule
     \end{tabular}
@@ -157,7 +156,7 @@ view = MainView()                    # 换前端：改成 alt.cli_view.CliView()
 source = MlpGestureSource(...)       # 换后端：改成 MediaPipeHandSource / ReplayHandSource
 \end{lstlisting}
 
-为避免实现类被误引入上层，项目用一个单元测试扫描 \texttt{presenter.py} 的 import 语句，出现 \texttt{view}、\texttt{recognition} 或 \texttt{alt} 即判定失败。当前两套前端与三套后端共六种组合均可直接运行。
+为避免实现类被误引入上层，项目用一个单元测试扫描 \texttt{presenter.py} 的 import 语句，出现 \texttt{view}、\texttt{backend} 或 \texttt{alt} 即判定失败。当前两套前端与三套后端共六种组合均可直接运行。
 
 % ---------------------------------------------------------------
 \section{系统开发}\label{sec:dev}
@@ -168,7 +167,7 @@ source = MlpGestureSource(...)       # 换后端：改成 MediaPipeHandSource / 
 
 \textbf{手势相似度。}对 21 个坐标整体计算余弦相似度时，手腕与掌根在各手势间差异很小，任意两个手势的相似度普遍高于 0.97，无法区分。因此改为逐指特征比较：每根手指提取伸直度与方向，五项得分的平均值与最小值分别按 0.3 与 0.7 加权，使单指姿态错误即可显著降低总分。\textbf{手势归一化。}以手腕为原点平移，将“腕—中指根”主轴旋转至水平，按掌宽缩放，并统一手性。镜像摄像头下左右手的拇指投影方向相反，若不统一手性，相似度仅约 0.65。经上述归一化后，同一手势不受位置、距离、旋转与左右手影响。
 
-\aitext{此外训练了一个手势分类器作为第二套后端。训练数据采用 HaGRID 公开手势数据集（CC BY 4.0），取与本项目对应的七类手势各 400 张，经标注框裁剪、MediaPipe 提取关键点、归一化为 42 维特征后，输入三层全连接网络。训练脚本沿用示例代码的组织方式，仅将输入由图像改为关键点，参数量由约 250 万降至 1.4 万；在 Apple M2 上训练 30 轮耗时约 4 秒，验证集准确率 92.4\%。模型以 state\_dict 保存，推理侧本地定义相同结构的网络并加载权重，因此 \texttt{recognition/} 不依赖训练代码。}
+\aitext{此外训练了一个手势分类器作为第二套后端。训练数据采用 HaGRID 公开手势数据集（CC BY 4.0），取与本项目对应的七类手势各 400 张，经标注框裁剪、MediaPipe 提取关键点、归一化为 42 维特征后，输入三层全连接网络。训练脚本沿用示例代码的组织方式，仅将输入由图像改为关键点，参数量由约 250 万降至 1.4 万；在 Apple M2 上训练 30 轮耗时约 4 秒，验证集准确率 92.4\%。模型以 state\_dict 保存，推理侧本地定义相同结构的网络并加载权重，因此 \texttt{backend/} 不依赖训练代码。}
 
 \subsection{遇到的问题与解决}
 
@@ -270,7 +269,7 @@ source = MlpGestureSource(...)       # 换后端：改成 MediaPipeHandSource / 
         \addlinespace
         实施阶段 & GLM（pi 编码智能体，多智能体并行）
             & 契约设计、模块实现、单元测试、架构审计
-            & “先冻结 contracts.py 的接口与几何函数，再按文件所有权并行实现 model/view/presenter/recognition/alt，各附 pytest 用例；最后用 AST 检查分层违规与 Qt 禁用项，并验证前后端替换矩阵” \\
+            & “先冻结 contracts.py 的接口与几何函数，再按文件所有权并行实现 model/view/presenter/backend/alt，各附 pytest 用例；最后用 AST 检查分层违规与 Qt 禁用项，并验证前后端替换矩阵” \\
         \addlinespace
         报告阶段 & GLM（pi 编码智能体）
             & 本报告正文起草、图注与措辞打磨

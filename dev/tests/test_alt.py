@@ -5,7 +5,7 @@
 - ReplayHandSource：start 后能收到回调、stop 后线程干净退出；
 - make_sample_frames：生成的帧通过 HandFrame 构造校验。
 
-只依赖 contracts + 被测模块，不导入 model/presenter/view/recognition，
+只依赖 contracts + 被测模块，不导入 model/presenter/view/backend，
 与 alt 实现的硬约束保持同口径。
 """
 
@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
 import contracts  # noqa: E402
 from contracts import KEYPOINT_COUNT, HandFrame  # noqa: E402
 from alt.cli_view import CliView  # noqa: E402
-from alt.replay_hand_source import (  # noqa: E402
+from alt.replay import (  # noqa: E402
     ReplayHandSource,
     make_sample_frames,
 )
@@ -34,7 +34,7 @@ W, H = 900, 320
 
 def _snapshot(**over):
     """构造一份符合 contracts snapshot schema 的最小合法快照。"""
-    from gestures_data import GESTURE_LIBRARY
+    from model import GESTURE_LIBRARY
     g = GESTURE_LIBRARY[0]
     snap = {
         "width": W,

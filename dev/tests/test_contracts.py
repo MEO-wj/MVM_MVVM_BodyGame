@@ -191,7 +191,7 @@ def test_normalize_unifies_chirality_thumb_side():
 
 def test_gesture_library_chirality_consistent():
     """库内全部手势应已统一手性（幂等：再归一化不变）。"""
-    from gestures_data import GESTURE_LIBRARY
+    from model import GESTURE_LIBRARY
     for g in GESTURE_LIBRARY:
         again = normalize_hand(g["keypoints"])
         for (ax, ay), (bx, by) in zip(g["keypoints"], again):

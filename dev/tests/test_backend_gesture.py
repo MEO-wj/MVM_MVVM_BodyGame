@@ -104,7 +104,7 @@ def test_training_loop_learns_synthetic_data(processed_dir):
 
 
 # ---------------------------------------------------------------------------
-# MLP 后端（recognition/mlp_hand_source.MlpGestureSource）
+# MLP 后端（backend/mlp_hand.MlpGestureSource）
 # ---------------------------------------------------------------------------
 
 def _make_frame(keypoints):
@@ -114,7 +114,7 @@ def _make_frame(keypoints):
 
 def test_mlp_source_missing_model_degrades(tmp_path, monkeypatch):
     """模型文件不存在：start 后回调帧 scores 降级为 0.5 恒值（不崩溃）。"""
-    from recognition.mlp_hand_source import MlpGestureSource, DEFAULT_MODEL_PATH
+    from backend.mlp_hand import MlpGestureSource, DEFAULT_MODEL_PATH
 
     src = MlpGestureSource(model_path=str(tmp_path / "no_such.pth"))
     assert src._model is None
@@ -133,7 +133,7 @@ def test_mlp_source_missing_model_degrades(tmp_path, monkeypatch):
 
 def test_mlp_source_classify_rewrites_scores():
     """有模型时：_classify 返回新 HandFrame，category 为映射后的游戏手势名。"""
-    from recognition.mlp_hand_source import MlpGestureSource, MLP_TO_GAME
+    from backend.mlp_hand import MlpGestureSource, MLP_TO_GAME
 
     src = MlpGestureSource()
     src._model = GestureMLP()  # 随机权重即可验证机制
@@ -150,8 +150,8 @@ def test_mlp_source_classify_rewrites_scores():
 
 def test_mlp_to_game_mapping_covers_all_classes():
     """MLP 训练类别与游戏手势名必须一一对应（否则分类判定永远失败）。"""
-    from recognition.mlp_hand_source import MLP_TO_GAME
-    from gestures_data import GESTURE_LIBRARY
+    from backend.mlp_hand import MLP_TO_GAME
+    from model import GESTURE_LIBRARY
 
     game_names = {g["name"] for g in GESTURE_LIBRARY}
     assert set(MLP_TO_GAME.keys()) == set(GESTURE_CLASSES), "MLP 类别与映射表键不一致"
@@ -214,14 +214,14 @@ def test_miss_decay_tolerates_occasional_miss():
 # ---------------------------------------------------------------------------
 
 def test_inference_mlp_structure_matches_training():
-    """recognition 本地定义的网络与训练包结构必须逐层一致。
+    """推理侧本地定义的网络与训练包结构必须逐层一致。
 
-    recognition/ 不 import backend_gesture（架构解耦），改为本地定义等价
+    backend/ 不 import backend_gesture（架构解耦），改为本地定义等价
     网络 + 加载 state_dict；若将来有人改了训练侧结构而没同步推理侧，
     load_state_dict 会失败——本测试提前暴露。
     """
     from backend_gesture.classifier import GestureMLP
-    from recognition.mlp_hand_source import _build_mlp
+    from backend.mlp_hand import _build_mlp
 
     train_model = GestureMLP()
     infer_model = _build_mlp(torch)
@@ -234,7 +234,7 @@ def test_inference_mlp_structure_matches_training():
 
 def test_saved_model_is_state_dict_and_loads():
     """仓库中的模型文件应为 state_dict，并能被推理侧成功加载。"""
-    from recognition.mlp_hand_source import MlpGestureSource, DEFAULT_MODEL_PATH
+    from backend.mlp_hand import MlpGestureSource, DEFAULT_MODEL_PATH
     import os
 
     if not os.path.exists(DEFAULT_MODEL_PATH):

@@ -8,7 +8,7 @@ import sys
 CODE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", "code")
 sys.path.insert(0, os.path.abspath(CODE))
 
-# HaGRID 训练类别 → 游戏手势名（与 recognition/mlp_hand_source.MLP_TO_GAME 一致）
+# HaGRID 训练类别 → 游戏手势名（与 backend/mlp_hand.MLP_TO_GAME 一致）
 CLASS_MAP = {
     "palm": "Open", "fist": "Fist", "like": "ThumbsUp", "point": "Point",
     "peace": "Victory", "three": "Three", "call": "Six",

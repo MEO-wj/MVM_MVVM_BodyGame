@@ -20,7 +20,7 @@ from contracts import (  # noqa: E402
     HandFrame,
     IHandSource,
 )
-from recognition.mp_hand_source import (  # noqa: E402
+from backend.mp_hand import (  # noqa: E402
     MediaPipeHandSource,
     landmarks_to_hand,
 )

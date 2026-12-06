@@ -27,7 +27,7 @@ def parse_args(argv=None):
 def build_hand_source(args):
     """组装后端（IHandSource 实现）——换后端只改这里。"""
     if args.source == "replay":
-        from alt.replay_hand_source import ReplayHandSource, make_sample_frames, save_json
+        from alt.replay import ReplayHandSource, make_sample_frames, save_json
 
         path = args.replay
         if not path:
@@ -40,10 +40,10 @@ def build_hand_source(args):
         return ReplayHandSource(path, fps=args.replay_fps)
     if args.source == "mlp":
         # 第三后端：MediaPipe 识别 + 自训练 MLP 分类（HaGRID 数据集训练）
-        from recognition.mlp_hand_source import MlpGestureSource
+        from backend.mlp_hand import MlpGestureSource
         return MlpGestureSource(camera_index=args.camera)
     # 默认后端：摄像头 + MediaPipe Hands（预训练模型，无需训练数据）
-    from recognition.mp_hand_source import MediaPipeHandSource
+    from backend.mp_hand import MediaPipeHandSource
     return MediaPipeHandSource(camera_index=args.camera)
 
 

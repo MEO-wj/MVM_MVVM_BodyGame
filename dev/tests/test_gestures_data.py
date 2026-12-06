@@ -21,7 +21,7 @@ from contracts import (  # noqa: E402
     hand_similarity,
     normalize_hand,
 )
-from gestures_data import (  # noqa: E402
+from model import (  # noqa: E402
     GESTURE_LIBRARY,
     _build_hand,
     make_noisy_variant,
@@ -77,7 +77,7 @@ def test_builder_scales_rotations_keep_similarity():
     此时条目不是构造器产物，本测试跳过——构造版本的一致性由
     _RAW_LIBRARY（合成兜底）保证。
     """
-    from gestures_data import _RAW_LIBRARY
+    from model import _RAW_LIBRARY
     if GESTURE_LIBRARY[0].get("source") == "HaGRID":
         pytest.skip("库使用真实手型模板，构造器一致性不适用")
     gesture = _RAW_LIBRARY[0]  # Open
