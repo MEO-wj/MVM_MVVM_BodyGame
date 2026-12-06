@@ -18,22 +18,39 @@ ISI3003A Python 开发实训课程项目。
 └── report/      # 技术报告（main.tex / main.pdf）
 ```
 
-## 快速开始
+## 部署与运行
+
+**环境**：Python 3.9+，macOS / Linux / Windows 均可。依赖见 `code/requirements.txt`
+（PySide6、MediaPipe、OpenCV、PyTorch、pytest）。
 
 ```bash
+# 1. 安装依赖
 cd code
 pip install -r requirements.txt
-python main.py                              # 图形界面 + 摄像头识别（默认）
-python main.py --source mediapipe            # 改用几何模板匹配（无需模型）
-python main.py --view cli --source replay    # 终端 + 回放数据（零依赖演示）
+
+# 2. 运行（默认：图形界面 + 摄像头 + 自训练分类器）
+python main.py
+
+# 其他后端 / 前端（替换演示）
+python main.py --source mediapipe            # 几何模板匹配，不依赖模型文件
+python main.py --view cli --source replay    # 终端界面 + 回放数据，零硬件依赖
 ```
 
-操作：`R` 重开，`C` 标定当前手势，关闭窗口退出。
+第一次运行 macOS 会弹窗申请摄像头权限，允许后即可；若画面全黑，到
+「系统设置 → 隐私与安全性 → 摄像头」里勾选终端（或 Python）。
 
-## 环境
+**操作**：`R` 重开一局，`C` 标定当前手势模板，关闭窗口退出。
 
-Python 3.9+；依赖见 `code/requirements.txt`（PySide6、MediaPipe、OpenCV、PyTorch、pytest）。
-Apple Silicon 上训练自动使用 MPS 加速。
+**测试**：
+
+```bash
+python -m pytest tests/ -q      # 94 用例，不启动 GUI、不开摄像头
+```
+
+**模型与数据**：仓库已附带训练好的 `code/assets/mlp.pth`（60 KB）与手势模板
+`code/assets/gestures.json`，装完依赖即可直接运行，无需自行训练。若要从头复现
+训练过程，见 `code/README.md` 的「训练」一节（需另下载 HaGRID 数据集，
+`dataset/` 目录不入库）。
 
 ## 小组成员
 

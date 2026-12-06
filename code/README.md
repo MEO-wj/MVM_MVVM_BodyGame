@@ -47,7 +47,7 @@ pip install -r requirements.txt
 python main.py                              # 默认：摄像头 + MLP 分类
 python main.py --source mediapipe            # 几何模板匹配（无需模型）
 python main.py --view cli --source replay    # 终端 + 回放（零依赖）
-python main.py --threshold 0.9 --hold 15     # 调判定阈值与保持帧数
+python main.py --threshold 0.9 --hold 15     # 判定阈值（默认 0.85）与保持帧数（默认 10）
 ```
 
 ## 测试
@@ -58,9 +58,23 @@ python -m pytest tests/ -q     # 94 用例，约 3 秒
 
 ## 训练（可选，重建 assets/mlp.pth）
 
+仓库已附带训练好的模型与模板，正常运行不需要这一步。要从头复现：
+
 ```bash
-python backend_gesture/extract_features.py --data_root ../dataset/hagrid_7cls \
-    --out ../dataset/processed          # 提取特征
+# 1. 下载 HaGRID 采样集（CC BY 4.0）
+#    Kaggle: innominate817/hagrid-sample-30k-384p （约 860 MB）
+#    解压后把 train_val_{palm,fist,peace,one,like,three,call} 七个目录
+#    放到 ../dataset/hagrid_7cls/<类名>/（one 目录对应 point）
+
+# 2. 提取 42 维关键点特征
+python backend_gesture/extract_features.py \
+    --data_root ../dataset/hagrid_7cls --out ../dataset/processed --per-class 400
+
+# 3. 训练（Apple Silicon 自动用 MPS，约 4 秒）
 python backend_gesture/train.py -data_path ../dataset/processed -epoch 30
-python tools/build_gesture_templates.py  # 同步更新手势模板
+
+# 4. 重新生成左栏展示用的手势模板
+python tools/build_gesture_templates.py
 ```
+
+数据集与中间产物放在 `dataset/`（已加入 `.gitignore`，不入库）。

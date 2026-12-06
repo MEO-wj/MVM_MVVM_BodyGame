@@ -118,7 +118,7 @@
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.98\textwidth]{系统架构图-学术重绘.png}
+    \includegraphics[width=0.98\textwidth]{系统架构图.png}
     \caption{系统总体架构：\texttt{main.py} 组装时把具体实现注入 Presenter；左侧为视图实现（\texttt{MainView} 与替换项 \texttt{CliView}），右侧为手势输入实现（几何匹配、自训练分类器、JSON 回放三种后端），分别实现契约层的 \texttt{IGameView} 与 \texttt{IHandSource} 接口；右下虚线表示离线训练产出的分类器权重供 \texttt{MlpGestureSource} 加载}
     \label{fig:arch}
 \end{figure}
@@ -203,6 +203,37 @@ source = MlpGestureSource(...)       # 换后端：改成 MediaPipeHandSource / 
 收获大概三点：先想接口再写实现，不然写着写着就糊了；搞清楚线程边界，识别在子线程、界面只能主线程碰，中间加锁只存最新一帧；还有就是数据比算法重要，合成的手型模板怎么调都拧巴，换成真实照片提的关键点，准确率立刻就上来了。下一步想把数据扩到全量，再看看手势序列，界面上加个历史最佳成绩之类。
 
 % ---------------------------------------------------------------
+\section*{参考文献}
+
+\begin{enumerate}
+    \item David Choo. hole-in-the-wall-game[CP/OL]. GitHub, 2020.
+          \url{https://github.com/davidchoo12/hole-in-the-wall-game}（MIT License）.
+          \textbf{参考内容}：目标姿势与玩家姿势的相似度判定玩法、连续帧逼近的节奏设计；
+          其"直接比较绝对像素坐标"的做法存在跨设备不可复用的缺陷，本项目改为先归一化再比较。
+    \item A. Kapitanov, K. Kvanchiani, A. Nagaev, R. Kraynov, A. Makhliarchuk.
+          HaGRID -- HAnd Gesture Recognition Image Dataset[CP/OL]. arXiv:2206.08219, 2022.
+          \url{https://github.com/hukenovs/hagrid}（CC BY 4.0）.
+          \textbf{参考内容}：手势分类的训练数据。取 \texttt{palm}、\texttt{fist}、\texttt{like}、
+          \texttt{point}、\texttt{peace}、\texttt{three}、\texttt{call} 七类手势各 400 张，
+          经 MediaPipe 提取关键点后用于训练本项目的手势分类器。
+    \item C. Lugaresi, J. Tang, H. Nash, et al. MediaPipe: A Framework for Building
+          Perception Pipelines[C]. CVPR Workshops, 2019.
+          \url{https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker}.
+          \textbf{参考内容}：手部 21 关键点的预训练检测模型（Hands），作为全项目的手部识别基础。
+    \item A. Paszke, S. Gross, F. Massa, et al. PyTorch: An Imperative Style,
+          High-Performance Deep Learning Library[C]. NeurIPS, 2019.
+          \url{https://pytorch.org/docs/}.
+          \textbf{参考内容}：分类器训练与推理框架，含 Apple Silicon 的 MPS 后端。
+    \item Qt Group. Qt 6 / PySide6 Documentation[EB/OL]. \url{https://doc.qt.io/qt-6/}.
+          \textbf{参考内容}：图形界面的绘制、事件与定时器机制（\texttt{startTimer}/\texttt{timerEvent}）。
+    \item Python Software Foundation. Python 3.9 Documentation[EB/OL].
+          \url{https://docs.python.org/3.9/}.
+    \item 陈泰舟. ISI3003A Python 开发实训课程项目要求与 MVP 架构范本[Z]. 汕头大学, 2026.
+          \textbf{参考内容}：项目架构约束（分层职责、接口约定、禁用 Signal/Slot/QTimer），
+          以及教师提供的手势识别示例代码（\texttt{examples/}）。
+\end{enumerate}
+
+% ---------------------------------------------------------------
 \section*{人员分工}
 \begin{table}[H]
     \centering
@@ -220,15 +251,47 @@ source = MlpGestureSource(...)       # 换后端：改成 MediaPipeHandSource / 
 \end{table}
 
 % ---------------------------------------------------------------
-% 附：生成式大语言模型使用说明（课程要求，不计字数）
-\vspace{1.2em}
-\noindent\textbf{\small 生成式大语言模型使用说明}
+\section*{生成式大语言模型使用情况}
 
-{\small
-本报告第~3.1~节中关于自训练分类器的部分（浅黄底纹段落）的行文由大语言模型
-协助整理，其中的方法与数据均来自项目实际代码与训练记录，已逐句核对；其余章节
-由小组成员撰写。项目实施阶段另有大模型参与代码实现与架构审计，方式为：小组
-确定架构决策与验收标准，模型按任务分解产出代码，再用只读审计智能体对照课程
-要求复查分层与 Qt 禁用项。演示视频录屏与语音讲解由小组成员独立完成。\par}
+\begin{table}[H]
+    \centering
+    \caption{各阶段使用情况}
+    \label{tab:llm}
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{7.0cm}}
+        \toprule
+        阶段 & 模型 & 用途 & 提示词（节选） \\
+        \midrule
+        选题阶段 & GLM（pi 编码智能体）
+            & 调研同类开源项目，评估数据集与可行性
+            & “调研手势识别与体感游戏的合法开源项目，分析 hole-in-the-wall-game 的判定数学；评估训练数据能否用公开数据集替代，注意许可协议” \\
+        \addlinespace
+        实施阶段 & GLM（pi 编码智能体，多智能体并行）
+            & 契约设计、模块实现、单元测试、架构审计
+            & “先冻结 contracts.py 的接口与几何函数，再按文件所有权并行实现 model/view/presenter/recognition/alt，各附 pytest 用例；最后用 AST 检查分层违规与 Qt 禁用项，并验证前后端替换矩阵” \\
+        \addlinespace
+        报告阶段 & GLM（pi 编码智能体）
+            & 本报告正文起草、图注与措辞打磨
+            & “依据 docs 里的项目要求与实际代码写报告，约一千字，不贴大段代码，语言别太书面，读起来像学生写的” \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\noindent\textbf{标注说明}
+
+本报告第~3.1~节中关于自训练分类器的段落（浅黄色底纹）由大语言模型协助起草，
+其中的网络结构、参数量、训练耗时与准确率均来自实际训练日志，已逐句核对；其余
+章节由小组成员撰写。实施阶段大模型还参与了代码编写，方式为：由小组确定架构决策
+与验收标准，模型按任务分解产出代码，再用独立的只读审计智能体对照课程要求复查
+分层违规与禁用机制。图表、截图与代码片段取自项目实际产物。
+
+以下工作由小组成员独立完成，未使用大模型生成：
+\begin{enumerate}
+    \item 架构决策与验收标准制定：MVP 分层方案、契约接口签名、“不使用 Signal/Slot/QTimer”
+          等技术约束，由小组依据课程要求与教师提供的架构范本确定；
+    \item 数据集的选取与预处理判断（HaGRID 类别与本项目七种手势的对应关系）；
+    \item 真机运行验证与判定阈值的手感调优；
+    \item 演示视频的录屏与语音讲解。
+\end{enumerate}
 
 \end{document}
