@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Model 层：手势匹配游戏逻辑、"""
+"""Model 层：游戏规则与手势模板（纯 Python，不依赖 GUI 与相机）。"""
 
 import math
 import random
@@ -177,6 +177,7 @@ def _merge_templates(raw_library, real):
     return tuple(merged)
 
 
+# 模板库：优先用 assets/gestures.json（HaGRID 真实手型），缺失时用上面的构造版
 GESTURE_LIBRARY = _merge_templates(_RAW_LIBRARY, _load_real_templates())
 
 
