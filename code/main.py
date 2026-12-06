@@ -1,4 +1,4 @@
-"""组装入口（依赖注入）：全项目唯一知道具体类的地方。"""
+"""组装入口（依赖注入）：具体类组装的地方。"""
 import argparse
 import os
 import sys

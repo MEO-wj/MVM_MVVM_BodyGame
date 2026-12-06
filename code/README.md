@@ -33,12 +33,8 @@ code/
 │   ├── build_gesture_templates.py  # 生成 assets/gestures.json
 │   ├── gen_sfx.py                  # 生成 assets/sfx/*.wav
 │   └── gen_report_figures.py       # 生成报告插图
-├── tests/               # 单元测试（94 用例，不启动 GUI、不开摄像头）
-└── examples/            # 老师提供的参考代码（不参与运行）
-    ├── teacher_backend/ #   CNN 手势流水线示例
-    ├── teacher_frontend/#   数据采集示例
-    └── prompt.md        #   MVP 架构范本
 ```
+
 
 ## 运行
 
@@ -52,8 +48,11 @@ python main.py --threshold 0.9 --hold 15     # 判定阈值（默认 0.85）与�
 
 ## 测试
 
+单元测试与老师示例代码放在仓库根目录的 `dev/` 下（不参与运行）：
+
 ```bash
-python -m pytest tests/ -q     # 94 用例，约 3 秒
+cd ..                            # 到仓库根目录
+python -m pytest dev/tests -q    # 94 用例，约 3 秒
 ```
 
 ## 训练（可选，重建 assets/mlp.pth）

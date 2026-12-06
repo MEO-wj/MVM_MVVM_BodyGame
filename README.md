@@ -11,10 +11,11 @@ ISI3003A Python 开发实训课程项目。
 
 ```
 项目根/
-├── code/        # 源代码（MVP 分层 + 两个替换实现 + 测试）
+├── code/        # 源代码（MVP 分层 + 两个替换实现）
+├── dev/         # 开发材料：单元测试、老师示例代码（不参与运行）
 ├── dataset/     # 训练数据与中间产物（不入库，可由脚本重建）
-├── docs/        # 课程项目要求 PDF
-├── figures/     # 报告插图（由 code/tools 生成）
+├── docs/        # 课程要求 PDF、演示视频讲解稿
+├── figures/     # 报告插图
 └── report/      # 技术报告（main.tex / main.pdf）
 ```
 
@@ -44,7 +45,7 @@ python main.py --view cli --source replay    # 终端界面 + 回放数据，零
 **测试**：
 
 ```bash
-python -m pytest tests/ -q      # 94 用例，不启动 GUI、不开摄像头
+python -m pytest ../dev/tests -q   # 94 用例，不启动 GUI、不开摄像头
 ```
 
 **模型与数据**：仓库已附带训练好的 `code/assets/mlp.pth`（60 KB）与手势模板
