@@ -37,15 +37,18 @@ code/
 
 ```bash
 # 1. 安装依赖（在本目录下执行）
-pip install -r requirements.txt
+pip3 install -r requirements.txt
 
 # 2. 运行（默认：图形界面 + 摄像头 + 自训练分类器）
-python main.py
+python3 main.py
 
 # 其他后端 / 前端（替换演示）
-python main.py --source mediapipe            # 几何模板匹配，不依赖模型文件
-python main.py --view cli --source replay    # 终端界面 + 回放数据，零硬件依赖
+python3 main.py --source mediapipe            # 几何模板匹配，不依赖模型文件
+python3 main.py --view cli --source replay    # 终端界面 + 回放数据，零硬件依赖
 ```
+
+> macOS 与 Linux 上请用 `python3` / `pip3`（系统不自带 `python` 命令）；
+> Windows 上一般用 `python` / `pip`。
 
 第一次运行 macOS 会弹窗申请摄像头权限，允许后即可；若画面全黑，到
 「系统设置 → 隐私与安全性 → 摄像头」里勾选终端（或 Python）。
